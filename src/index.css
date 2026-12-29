@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "Tahoma", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Tahoma", sans-serif;
+  --color-masrawy-red: #e03322;
+  --color-masrawy-red-dark: #c02819;
+  --color-masrawy-dark: #1d1d1d;
+  --color-masrawy-charcoal: #2b2b2b;
+  --color-masrawy-surface: #f3f3f3;
+  --color-masrawy-border: #e5e5e5;
+  --color-masrawy-muted: #666666;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, footer, .no-print, aside {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
