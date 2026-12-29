@@ -29,7 +29,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f3f3f3] text-[#1d1d1d] flex flex-col">
+    <div className="min-h-screen bg-[#f3f3f3] text-[#1d1d1d] flex flex-col overflow-x-clip">
       <Header
         onOpenMenu={() => setMenuOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}

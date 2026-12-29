@@ -13,7 +13,7 @@ type ActivePopover = 'gold' | 'currency' | 'prayer' | 'archive' | null;
 
 function HoroscopeIcon() {
   return (
-    <svg viewBox="0 0 40 40" fill="none" className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none" className="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true">
       <circle cx="20" cy="20" r="8.5" stroke="#a3a3a3" strokeWidth="1.6" />
       <path
         d="M20 4.5l2.2 4.8L27.5 6.8l-.6 5.2 5.4.8-3.4 4.1 3.4 4.1-5.4.8.6 5.2-5.3-2.5L20 35.5l-2.2-4.8-5.3 2.5.6-5.2-5.4-.8 3.4-4.1-3.4-4.1 5.4-.8-.6-5.2 5.3 2.5L20 4.5Z"
@@ -27,7 +27,7 @@ function HoroscopeIcon() {
 
 function GoldBarsIcon() {
   return (
-    <svg viewBox="0 0 40 40" fill="none" className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none" className="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true">
       <path d="M20 6v4M12.5 9.5l2.5 2.5M27.5 9.5L25 12" stroke="#facc15" strokeWidth="2" strokeLinecap="round" />
       <path d="M14.5 16h11l2.5 7H12l2.5-7Z" stroke="#facc15" strokeWidth="2" strokeLinejoin="round" />
       <path d="M9 23h11l2.5 7H6.5L9 23ZM20 23h11l2.5 7h-11L20 23Z" stroke="#facc15" strokeWidth="2" strokeLinejoin="round" />
@@ -37,7 +37,7 @@ function GoldBarsIcon() {
 
 function CurrencyExchangeIcon() {
   return (
-    <svg viewBox="0 0 40 40" fill="none" className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none" className="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true">
       <circle cx="14.5" cy="14" r="7.5" stroke="#ef4444" strokeWidth="1.9" />
       <text x="14.5" y="18" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="700" fontFamily="sans-serif">
         $
@@ -54,7 +54,7 @@ function CurrencyExchangeIcon() {
 
 function MatchesIcon() {
   return (
-    <svg viewBox="0 0 40 40" fill="none" className="h-8 w-8 sm:h-9 sm:w-9" aria-hidden="true">
+    <svg viewBox="0 0 40 40" fill="none" className="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true">
       <circle cx="26.5" cy="25.5" r="7.5" stroke="#22c55e" strokeWidth="1.8" />
       <polygon points="26.5,21.5 29.8,23.9 28.5,27.8 24.5,27.8 23.2,23.9" stroke="#22c55e" strokeWidth="1.2" fill="none" />
       <path
@@ -127,8 +127,7 @@ export function Header({ onOpenMenu, onOpenSearch, readProgress }: HeaderProps) 
               aria-label="الرئيسية - مصراوي"
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e03322] rounded-sm"
             >
-              <MasrawyLogo size="lg" className="hidden sm:inline-flex" />
-              <MasrawyLogo size="md" className="sm:hidden" />
+              <MasrawyLogo size="responsive" />
             </a>
           </div>
 
@@ -155,18 +154,18 @@ export function Header({ onOpenMenu, onOpenSearch, readProgress }: HeaderProps) 
 
       {/* Iconic Second Dark Row: 4 Colored Service Icons (scrolls under header for optimal mobile viewport space) */}
       <div ref={subBarRef} className="bg-[#1a1a1a] border-t border-white/5 text-neutral-200 no-print">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-4 px-2 sm:px-6 py-3 sm:py-3.5 text-center">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-4 gap-0.5 px-1 sm:px-6 py-2.5 sm:py-3.5 text-center">
           {/* 1. اعرف برجك */}
           <a
             href="https://www.masrawy.com/horoscope#Nav-horoscope"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-center justify-center gap-1.5 py-1 hover:text-white transition-colors"
+            className="group flex flex-col items-center justify-center gap-1 py-1 px-0.5 hover:text-white transition-colors"
           >
             <span className="transition-transform duration-150 group-hover:-translate-y-0.5">
               <HoroscopeIcon />
             </span>
-            <span className="text-[12px] sm:text-[14px] font-medium text-neutral-300 group-hover:text-white whitespace-nowrap">
+            <span className="text-[11px] sm:text-[14px] font-medium leading-tight text-neutral-300 group-hover:text-white whitespace-nowrap">
               اعرف برجك
             </span>
           </a>
@@ -177,18 +176,18 @@ export function Header({ onOpenMenu, onOpenSearch, readProgress }: HeaderProps) 
               type="button"
               onClick={() => togglePopover('gold')}
               aria-expanded={activePopover === 'gold'}
-              className="group flex w-full flex-col items-center justify-center gap-1.5 py-1 hover:text-white transition-colors"
+              className="group flex w-full flex-col items-center justify-center gap-1 py-1 px-0.5 hover:text-white transition-colors"
             >
               <span className="transition-transform duration-150 group-hover:-translate-y-0.5">
                 <GoldBarsIcon />
               </span>
-              <span className="text-[12px] sm:text-[14px] font-medium text-neutral-300 group-hover:text-white whitespace-nowrap">
+              <span className="text-[11px] sm:text-[14px] font-medium leading-tight text-neutral-300 group-hover:text-white whitespace-nowrap">
                 سعر الذهب
               </span>
             </button>
 
             {activePopover === 'gold' && (
-              <div className="absolute top-full right-1/2 translate-x-1/2 z-50 mt-2 w-60 border border-[#e5e5e5] bg-white p-4 text-right text-[#1d1d1d] shadow-xl">
+              <div className="fixed inset-x-4 top-[134px] sm:inset-auto sm:top-full sm:right-1/2 sm:translate-x-1/2 z-50 sm:mt-2 sm:w-60 border border-[#e5e5e5] bg-white p-4 text-right text-[#1d1d1d] shadow-xl">
                 <p className="text-xs text-[#666666] mb-1">سعر جرام الذهب عيار 21</p>
                 <p className="font-display text-3xl font-extrabold text-[#1d1d1d] tabular-nums mb-3">
                   5580 <span className="text-sm font-semibold text-[#666666]">جنيه</span>
@@ -213,18 +212,18 @@ export function Header({ onOpenMenu, onOpenSearch, readProgress }: HeaderProps) 
               type="button"
               onClick={() => togglePopover('currency')}
               aria-expanded={activePopover === 'currency'}
-              className="group flex w-full flex-col items-center justify-center gap-1.5 py-1 hover:text-white transition-colors"
+              className="group flex w-full flex-col items-center justify-center gap-1 py-1 px-0.5 hover:text-white transition-colors"
             >
               <span className="transition-transform duration-150 group-hover:-translate-y-0.5">
                 <CurrencyExchangeIcon />
               </span>
-              <span className="text-[12px] sm:text-[14px] font-medium text-neutral-300 group-hover:text-white whitespace-nowrap">
+              <span className="text-[11px] sm:text-[14px] font-medium leading-tight text-neutral-300 group-hover:text-white whitespace-nowrap">
                 سعر الدولار
               </span>
             </button>
 
             {activePopover === 'currency' && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 z-50 mt-2 w-64 border border-[#e5e5e5] bg-white p-4 text-right text-[#1d1d1d] shadow-xl">
+              <div className="fixed inset-x-4 top-[134px] sm:inset-auto sm:top-full sm:left-1/2 sm:-translate-x-1/2 z-50 sm:mt-2 sm:w-64 border border-[#e5e5e5] bg-white p-4 text-right text-[#1d1d1d] shadow-xl">
                 <p className="text-xs text-[#666666] mb-1">سعر صرف الدولار مقابل الجنيه المصري</p>
                 <p className="font-display text-3xl font-extrabold text-[#1d1d1d] tabular-nums mb-3">
                   53.93 <span className="text-sm font-semibold text-[#666666]">جنيه</span>
@@ -248,12 +247,12 @@ export function Header({ onOpenMenu, onOpenSearch, readProgress }: HeaderProps) 
             href="https://www.masrawy.com/sports/matches#Nav-matchcenter"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-center justify-center gap-1.5 py-1 hover:text-white transition-colors"
+            className="group flex flex-col items-center justify-center gap-1 py-1 px-0.5 hover:text-white transition-colors"
           >
             <span className="transition-transform duration-150 group-hover:-translate-y-0.5">
               <MatchesIcon />
             </span>
-            <span className="text-[12px] sm:text-[14px] font-medium text-neutral-300 group-hover:text-white whitespace-nowrap">
+            <span className="text-[11px] sm:text-[14px] font-medium leading-tight tracking-tight text-neutral-300 group-hover:text-white whitespace-nowrap">
               مواعيد المباريات
             </span>
           </a>

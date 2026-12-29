@@ -106,9 +106,9 @@ export function ArticleContent() {
   };
 
   return (
-    <article id="article-top" className="bg-white border border-[#e5e5e5] p-5 sm:p-8 lg:p-10">
+    <article id="article-top" className="bg-white border border-[#e5e5e5] p-4 sm:p-8 lg:p-10">
       {/* Breadcrumb */}
-      <nav aria-label="مسار التصفح" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#666666]">
+      <nav aria-label="مسار التصفح" className="mb-3.5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#666666]">
         <a
           href="https://www.masrawy.com"
           target="_blank"
@@ -138,24 +138,13 @@ export function ArticleContent() {
       </nav>
 
       {/* Main Headline */}
-      <h1 className="font-display text-[26px] sm:text-[32px] lg:text-[36px] font-extrabold leading-[1.35] text-[#141414] [text-wrap:balance]">
+      <h1 className="font-display text-[24px] sm:text-[32px] lg:text-[36px] font-extrabold leading-[1.35] text-[#141414] [text-wrap:balance]">
         {MAIN_ARTICLE.title}
       </h1>
 
       {/* Clean Unboxed Metadata Bar */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#5c5c5c] border-b border-[#ebebeb] pb-4">
-        <a
-          href={MAIN_ARTICLE.sectionUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-bold text-[#e03322] hover:underline"
-        >
-          {MAIN_ARTICLE.section}
-        </a>
-        <span aria-hidden="true" className="text-[#c8c8c8]">
-          ·
-        </span>
-        <time dateTime="2020-07-02T20:45">
+      <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#5c5c5c] border-b border-[#ebebeb] pb-4">
+        <time dateTime="2020-07-02T20:45" className="font-medium text-[#333333]">
           {MAIN_ARTICLE.publishDate} · {MAIN_ARTICLE.publishTime}
         </time>
         <span aria-hidden="true" className="text-[#c8c8c8]">
